@@ -13,10 +13,10 @@ msgstr ""
 "Language: uk\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
-"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
-"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
-"100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 "X-Generator: Weblate 4.14.2\n"
 
 #: Course Answers
@@ -924,8 +924,8 @@ msgstr "%{count} більше"
 msgid "%{count} more %{plan} %{activationLabel} to reach $%{amount}/member"
 msgstr "%{count} більше %{plan} %{activationLabel} щоб досягти $%{amount}/Член"
 
-#: pages/trips_booking.vue components/trips/trip-result-card.vue
-#: components/trips/trip-details-card.vue
+#: pages/trips_booking.vue components/trips/trip-side-card.vue
+#: components/trips/trip-result-card.vue components/trips/trip-details-card.vue
 msgid "%{count} Night"
 msgid_plural "%{count} Nights"
 msgstr[0] "%{count} ніч"
@@ -7335,6 +7335,12 @@ msgstr "Забронювати зараз!"
 msgid "Book Premium Cruises, Hotels, and Resorts"
 msgstr "Бронюйте преміальні круїзи, готелі та курорти"
 
+#: components/trips/trip-side-card.vue
+#, fuzzy
+#| msgid "Book a Trip"
+msgid "Book Trip"
+msgstr "Забронювати подорож"
+
 #: components/price_match_guarantee/hotels.vue
 msgid "BOOK WITH CONFIDENCE"
 msgstr "БРОНЮЙТЕ З ВПЕВНЕНІСТЮ"
@@ -7462,8 +7468,7 @@ msgstr "Огляд бронювання"
 msgid "Booking Stats"
 msgstr "Параметри Бронювання"
 
-#: pages/tours_confirmation.vue pages/trips_details.vue
-#: components/reservations/tour-details.vue
+#: pages/tours_confirmation.vue components/reservations/tour-details.vue
 msgid "Booking summary"
 msgstr "Підсумок бронювання"
 
@@ -10711,7 +10716,8 @@ msgid "Could not validate the rate. Please try again."
 msgstr "Не вдалося підтвердити тариф. Будь ласка, спробуйте ще раз."
 
 #: vue/pages/trips.spec.js vue/pages/playground.spec.js
-#: vue/components/trips/search-card.spec.js
+#: vue/pages/trips_details.spec.js vue/components/trips/search-card.spec.js
+#: vue/components/trips/trip-side-card.spec.js
 #: vue/components/trips/trip-result-card.spec.js
 msgid "count"
 msgstr "Рахунок"
@@ -17739,7 +17745,7 @@ msgid "Guest Details"
 msgstr "Інформація про гостя"
 
 #: pages/track_results.vue components/trips/search-card.vue
-#: components/trips/guests-modal.vue
+#: components/trips/trip-side-card.vue components/trips/guests-modal.vue
 #: components/reservations/reservations-cruises-ticket.vue
 #: components/reservations/reservations-hotel-ticket.vue
 #: components/reservations/reservations-trip-ticket.vue
@@ -17757,6 +17763,12 @@ msgstr "Гості організують свій переїзд самості
 #: pages/public/about.vue pages/public/index.vue
 msgid "Guests Booked Since July 2016"
 msgstr "Гості, які забронювали з липня 2016 року"
+
+#: components/trips/trip-side-card.vue
+#, fuzzy
+#| msgid "%{ guests } Guests"
+msgid "Guests: %{guests}"
+msgstr "%{ guests } Гостей"
 
 #: components/payout/inpay-withdraw/transfer-flow/transfer-details.vue
 #: components/payout/third-party-transfer/steps/euro-conversion-step.vue
@@ -40819,6 +40831,12 @@ msgstr ""
 "Для цієї поїздки може бути потрібна віза або мультивіза в деяких випадках "
 "для деяких пасажирів."
 
+#: pages/trips_details.vue
+#, fuzzy
+#| msgid "This cruise is not available at this time."
+msgid "This trip not available for %{guests}"
+msgstr "На даний момент цей круїз недоступний."
+
 #: components/trips_booking/reward_points_method_step.vue
 msgid "This trip starts in less than 30 days."
 msgstr "До початку цієї подорожі залишилося менше ніж 30 днів."
@@ -42647,8 +42665,20 @@ msgid "Trip is no longer available. Try searching for another trip."
 msgstr "Подорож недоступна. Спробуйте знайти іншу подорож."
 
 #: pages/trips_details.vue
+#, fuzzy
+#| msgid "Trip Not Available"
+msgid "Trip Is Not Available"
+msgstr "Подорож недоступна"
+
+#: pages/trips_details.vue
 msgid "Trip Not Available"
 msgstr "Подорож недоступна"
+
+#: components/trips/trip-side-card.vue
+#, fuzzy
+#| msgid "Total Trip Price"
+msgid "Trip Price"
+msgstr "Підсумкова вартість поїздки"
 
 #: pages/banner_tracking.vue
 msgid "Triple Digit Banner"
@@ -65178,9 +65208,6 @@ msgstr[3] "%{ name }"
 #~ msgid "per"
 #~ msgstr "за"
 
-#~ msgid "This cruise is not available at this time."
-#~ msgstr "На даний момент цей круїз недоступний."
-
 #~ msgid "You do not have any favorite tours"
 #~ msgstr "У вас немає вподобаних турів"
 
@@ -72533,9 +72560,6 @@ msgstr[3] "%{ name }"
 
 #~ msgid "inStays Search"
 #~ msgstr "Пошук inStays"
-
-#~ msgid "%{ guests } Guests"
-#~ msgstr "%{ guests } Гостей"
 
 #~ msgid "Below you will find the status of your reservations."
 #~ msgstr "Нижче відображено статус ваших бронювань."
